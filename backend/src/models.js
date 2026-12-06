@@ -30,6 +30,13 @@ export const Student = sequelize.define('Student', {
   passwordHash: DataTypes.TEXT,
 }, { tableName: 'student' })
 
+export const Staff = sequelize.define('Staff', {
+  staffId: identity(),
+  email: text(),
+  passwordHash: text(),
+  isActive: { type: DataTypes.BOOLEAN, allowNull: false, defaultValue: true },
+}, { tableName: 'staff_account' })
+
 export const HousingUnit = sequelize.define('HousingUnit', {
   housingUnitId: identity(),
   campusId: integer(),

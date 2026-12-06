@@ -18,6 +18,14 @@ CREATE TABLE student (
 );
 CREATE UNIQUE INDEX student_email_unique ON student (lower(email));
 
+CREATE TABLE staff_account (
+    staff_id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    email text NOT NULL CHECK (email = lower(btrim(email)) AND email ~ '^[^[:space:]@]+@[^[:space:]@]+\.[^[:space:]@]+$'),
+    password_hash text NOT NULL CHECK (password_hash ~ '^scrypt:[0-9a-f]{32}:[0-9a-f]{128}$'),
+    is_active boolean NOT NULL DEFAULT true
+);
+CREATE UNIQUE INDEX staff_account_email_unique ON staff_account (lower(email));
+
 CREATE TABLE housing_unit (
     housing_unit_id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     campus_id integer NOT NULL REFERENCES campus ON DELETE RESTRICT,

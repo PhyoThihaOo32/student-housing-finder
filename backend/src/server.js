@@ -4,6 +4,7 @@ import { housingRoutes } from './housing.js'
 import { HttpError } from './http.js'
 import { Campus, sequelize } from './models.js'
 import { sessionRoutes } from './session.js'
+import { importLegacyStaffAccount } from './staffAccounts.js'
 
 const app = express()
 const port = Number(process.env.PORT ?? 3000)
@@ -61,6 +62,7 @@ app.use((error, _request, response, next) => {
 })
 
 await Campus.count()
+await importLegacyStaffAccount()
 app.listen(port, host, () => {
   console.log(`Student Housing API listening on ${host}:${port}`)
 })
