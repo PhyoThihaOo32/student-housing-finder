@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { NavLink, Navigate, Route, Routes, useMatch } from 'react-router'
+import { NavLink, Navigate, Route, Routes, useLocation, useMatch } from 'react-router'
 import { api } from './api.js'
 import cunyLogoBlue from './assets/cuny-logo-blue.png'
 import cunyLogoWhite from './assets/cuny-logo-white.png'
@@ -8,6 +8,7 @@ import StaffPage from './StaffPage.jsx'
 import { BrowseHousing, HousingApplication, MyRequests } from './StudentPage.jsx'
 
 export default function App() {
+  const { pathname } = useLocation()
   const browseHousingRoute = useMatch('/housing')
   const housingApplicationRoute = useMatch('/housing/:unitId/request')
   const requestHistoryRoute = useMatch('/requests')
@@ -118,8 +119,9 @@ export default function App() {
           : dashboard === null ? (
             <Routes>
               <Route path="/login" element={<AuthPage key="login" busy={busy} submit={(body) => authenticate('/session', body)} />} />
+              <Route path="/staff/login" element={<AuthPage key="staff-login" staff busy={busy} submit={(body) => authenticate('/session/staff', body)} />} />
               <Route path="/register" element={<AuthPage key="register" register busy={busy} submit={(body) => authenticate('/session/register', body)} />} />
-              <Route path="*" element={<Navigate to="/login" replace />} />
+              <Route path="*" element={<Navigate to={pathname === '/staff' || pathname.startsWith('/staff/') ? '/staff/login' : '/login'} replace />} />
             </Routes>
           ) : student ? (
             <Routes>

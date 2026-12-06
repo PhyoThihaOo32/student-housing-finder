@@ -108,6 +108,10 @@ h1 + p, h2 + p { margin-top: .5rem; }
 .welcome-account input:not([type='checkbox']), .welcome-account select { color: #153238; background: #f5fbfbe6; }
 .welcome-account :focus-visible { outline-color: #bceee8; }
 .welcome-account .primary { min-height: 2.75rem; border-color: #8dbbbb; }
+.auth-portals { display: flex; gap: .4rem; padding: .25rem; margin-bottom: 1.25rem; border: 1px solid #d5f1ee80; border-radius: .65rem; }
+.auth-portals a { display: flex; flex: 1; align-items: center; justify-content: center; min-height: 2.75rem; padding: .5rem; border-radius: .4rem; color: #f6fdfd; font-size: .875rem; font-weight: 650; text-align: center; text-decoration: none; }
+.auth-portals a:hover { background: #d5f1ee20; }
+.auth-portals a[aria-current='page'] { color: var(--accent-dark); background: #e1f1ef; }
 .auth-switch { margin-top: 1.25rem; color: var(--muted); font-size: .9rem; }
 .auth-switch a { color: #f6fdfd; font-weight: 650; text-underline-offset: .2em; }
 

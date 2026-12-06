@@ -5,6 +5,10 @@
     {
       "source": "/api/:path*",
       "destination": "https://cuny-student-housing-api.onrender.com/api/:path*"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
     }
   ]
 }

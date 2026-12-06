@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { api } from './api.js'
 
-export default function AuthPage({ register = false, busy, submit }) {
+export default function AuthPage({ register = false, staff = false, busy, submit }) {
   const [campuses, setCampuses] = useState([])
   const [loadError, setLoadError] = useState('')
 
@@ -23,11 +23,16 @@ export default function AuthPage({ register = false, busy, submit }) {
   return (
     <section className="welcome" aria-labelledby="welcome-title">
       <div className="welcome-intro">
-        <h1 id="welcome-title">Find housing at your <span>CUNY campus</span></h1>
-        <p>Explore demo rooms and beds, submit a housing request, and track its progress.</p>
+        <h1 id="welcome-title">{staff ? <>Manage housing at your <span>CUNY campus</span></> : <>Find housing at your <span>CUNY campus</span></>}</h1>
+        <p>{staff ? 'Review student requests, manage housing units, and record check-ins and check-outs.' : 'Explore demo rooms and beds, submit a housing request, and track its progress.'}</p>
       </div>
       <section className="welcome-account" aria-labelledby="account-title">
-        <h2 id="account-title">{register ? 'Create a student account' : 'Sign in'}</h2>
+        <nav className="auth-portals" aria-label="Choose a sign-in portal">
+          <Link to="/login" aria-current={!staff ? 'page' : undefined}>Student sign in</Link>
+          <Link to="/staff/login" aria-current={staff ? 'page' : undefined}>Staff sign in</Link>
+        </nav>
+        <h2 id="account-title">{register ? 'Create a student account' : staff ? 'Staff sign in' : 'Student sign in'}</h2>
+        {staff && <p className="detail">Use your assigned staff account to access the housing workspace.</p>}
         {loadError && <p className="muted" role="alert">{loadError}</p>}
         <form className="form-stack" onSubmit={onSubmit}>
           {register && (
@@ -49,13 +54,13 @@ export default function AuthPage({ register = false, busy, submit }) {
             <input name="password" type="password" autoComplete={register ? 'new-password' : 'current-password'} minLength={8} maxLength={128} required />
           </label>
           <button className="primary" disabled={busy || (register && !campuses.length)}>
-            {register ? 'Create account' : 'Sign in'}
+            {busy ? 'Please wait…' : register ? 'Create account' : staff ? 'Sign in as staff' : 'Sign in as student'}
           </button>
         </form>
-        <p className="auth-switch">
+        {!staff && <p className="auth-switch">
           {register ? <>Already have an account? <Link to="/login">Sign in</Link></>
             : <>New student? <Link to="/register">Create an account</Link></>}
-        </p>
+        </p>}
       </section>
     </section>
   )

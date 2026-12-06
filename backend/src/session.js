@@ -80,10 +80,7 @@ sessionRoutes.post('/', limitSignIn, async (request, response) => {
   const email = normalizeEmail(input)
   if (!email || !validPassword(password)) throw new HttpError(401, 'Check your email and password.')
 
-  if (email === staffEmail) {
-    if (!await matchesPassword(password, staffHash)) throw new HttpError(401, 'Check your email and password.')
-    return startSession(response, { role: 'staff' })
-  }
+  if (email === staffEmail) throw new HttpError(401, 'Use the staff sign-in page for staff accounts.')
 
   const student = await Student.findOne({
     attributes: ['studentId', 'passwordHash'],
@@ -92,6 +89,16 @@ sessionRoutes.post('/', limitSignIn, async (request, response) => {
   const passwordMatches = await matchesPassword(password, student?.passwordHash ?? staffHash)
   if (!student?.passwordHash || !passwordMatches) throw new HttpError(401, 'Check your email and password.')
   return startSession(response, { role: 'student', studentId: student.studentId })
+})
+
+sessionRoutes.post('/staff', limitSignIn, async (request, response) => {
+  const { email: input, password } = request.body ?? {}
+  const email = normalizeEmail(input)
+  if (!email || !validPassword(password)) throw new HttpError(401, 'Check your staff email and password.')
+
+  const passwordMatches = await matchesPassword(password, staffHash)
+  if (email !== staffEmail || !passwordMatches) throw new HttpError(401, 'Check your staff email and password. Students should use the student sign-in page.')
+  return startSession(response, { role: 'staff' })
 })
 
 sessionRoutes.post('/register', limitRegistration, async (request, response) => {
