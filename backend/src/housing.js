@@ -252,10 +252,9 @@ housingRoutes.patch('/units/:id', staffOnly, async (request, response) => {
     if (!values.isActive && await hasActivePlacement(housingUnitId, transaction)) {
       throw new HttpError(409, 'End the active placement before retiring this unit.')
     }
-    const detailsChanged = ['campusId', 'buildingName', 'unitLabel', 'unitType'].some((key) => values[key] !== unit[key])
-    if (detailsChanged && (await HousingPlacement.findOne({ where: { housingUnitId }, transaction }) ||
+    if (values.campusId !== unit.campusId && (await HousingPlacement.findOne({ where: { housingUnitId }, transaction }) ||
         await HousingRequest.findOne({ where: { requestedUnitId: housingUnitId }, transaction }))) {
-      throw new HttpError(409, 'Unit details are preserved once the unit appears in a request or placement.')
+      throw new HttpError(409, 'The campus cannot change once the unit appears in a request or placement.')
     }
     await unit.update(values, { transaction })
   })

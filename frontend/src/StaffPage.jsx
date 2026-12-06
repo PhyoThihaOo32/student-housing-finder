@@ -117,11 +117,11 @@ function UnitEditor({ unit, campuses, busy, change, close }) {
   return (
     <section className="panel unit-editor">
       <h2>{unit ? 'Edit housing unit' : 'Add housing unit'}</h2>
-      {unit?.hasHistory && <p className="muted">Requests or placements reference this unit. You can change its inventory status.</p>}
+      {unit?.hasHistory && <p className="muted">You can edit this unit’s building, label, housing type, and inventory status. Its campus stays fixed because requests or placements reference it.</p>}
       <form className="form-stack" onSubmit={submit}>
-        <fieldset className="form-grid" disabled={unit?.hasHistory}>
+        <fieldset className="form-grid" disabled={busy}>
           <label>CUNY campus
-            <select name="campusId" required defaultValue={unit?.campusId ?? ''}>
+            <select name="campusId" required disabled={unit?.hasHistory} defaultValue={unit?.campusId ?? ''}>
               <option value="" disabled>Choose a CUNY campus</option>
               {campuses.map((campus) => <option value={campus.campusId} key={campus.campusId}>{campus.name}</option>)}
             </select>
