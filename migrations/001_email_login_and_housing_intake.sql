@@ -16,7 +16,7 @@ ALTER TABLE housing_request
 
 CREATE INDEX housing_request_requested_unit ON housing_request (requested_unit_id);
 
--- The demo accounts use the same published demo password as a fresh install.
+-- Original demo accounts used HousingDemo! when this migration was introduced.
 UPDATE student s
 SET password_hash = demo.password_hash
 FROM (VALUES

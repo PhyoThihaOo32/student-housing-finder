@@ -116,14 +116,12 @@ VALUES
     ('CCNY', 'The City College of New York'),
     ('YORK', 'York College');
 
--- All student, unit, request, and placement rows below are fictional demo data.
+-- One student demo account. Housing units, requests, and stays are fictional.
+-- Staff accounts use staff_account. See backend/STAFF_ACCOUNTS.md for provisioning.
 INSERT INTO student (campus_id, student_number, first_name, last_name, email, password_hash)
 SELECT c.campus_id, s.student_number, s.first_name, s.last_name, s.email, s.password_hash
 FROM (VALUES
-    ('BMCC', 'STU1001', 'Maya', 'Chen', 'maya@example.org', 'scrypt:385246052cdb7776ae1ac7d8475ebde3:e7865828b1198282ee2aa321a9067a9c6207b290b205b2e24a093e7010dbebfef98fd4ad445c1291d6e97de84bf9119bdaa04971e8680a9d7a8d574358865192'),
-    ('BMCC', 'STU1002', 'Jordan', 'Rivera', 'jordan@example.org', 'scrypt:00828d8367f46f936e8164736ad6e710:5872ea807adff93785e9893521688256c12b95c934e0c939da8562a2edf2dbbd7f12aceaa689346ff8ea2068c11dd6d4fc88a9c09082077d2545331059b22df6'),
-    ('BMCC', 'STU1003', 'Noah', 'Williams', 'noah@example.org', 'scrypt:92ec0e27be46a15949b5f0e61d176add:07b6733d3be8394381a400715cb9a2c4f73d0c3bd8534fe0df5d57e942a3c3a75abdec8dab3c4c206fa5ecc661a2a971a4a68ba9f69bf4fb945835bd3376e544'),
-    ('CCNY', 'STU2001', 'Riley', 'Brooks', 'riley@example.org', 'scrypt:d87513397ba8cc65d2e958f7f174e29a:1a8af3e0a60963b901855841c168cb05743fdee84e4c8037ad5c2f56205b43e5d8b868e1e61588d2d2089178733994607065949947ee0511f5e50af0b73862f9')
+    ('BMCC', 'STU1001', 'Phyo', 'Thiha Oo', 'phyo@gmail.com', 'scrypt:072857902889efe3d9c786a1d364ffab:ed613520c800de3bbbc297fae5152b8c01bd92fbb41d935d364d486071e18526a27cabb73d68fcf4e0b86e964cd72ee343ed3c07e4dc7df8d81c39aa6cf59df9')
 ) AS s(campus_code, student_number, first_name, last_name, email, password_hash)
 JOIN campus c USING (campus_code);
 
@@ -154,8 +152,7 @@ SELECT s.student_id, CURRENT_TIMESTAMP - (r.submitted_days * interval '1 day'),
 FROM (VALUES
     ('STU1001', 45, 'SINGLE_ROOM', 'DENIED', 44, 'All single rooms were reserved at the time of review.'),
     ('STU1001', 42, 'SHARED_ROOM_BED', 'APPROVED', 41, NULL),
-    ('STU1002', 1, 'SINGLE_ROOM', 'PENDING', NULL, NULL),
-    ('STU1003', 5, 'SHARED_ROOM_BED', 'APPROVED', 4, NULL)
+    ('STU1001', 1, 'SINGLE_ROOM', 'PENDING', NULL, NULL)
 ) AS r(student_number, submitted_days, unit_type, status, decided_days, reason)
 JOIN student s USING (student_number);
 
@@ -164,8 +161,7 @@ SELECT r.request_id, u.housing_unit_id,
        CURRENT_TIMESTAMP - (p.check_in_days * interval '1 day'),
        CURRENT_TIMESTAMP - (p.check_out_days * interval '1 day')
 FROM (VALUES
-    ('STU1001', '205-A', 40, 12),
-    ('STU1003', '205-B', 3, NULL)
+    ('STU1001', '205-A', 40, 12)
 ) AS p(student_number, unit_label, check_in_days, check_out_days)
 JOIN student s USING (student_number)
 JOIN housing_request r ON r.student_id = s.student_id AND r.status = 'APPROVED'
